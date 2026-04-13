@@ -24,7 +24,14 @@
             { l: "D", e: "🐶", n: "Dog" },
             { l: "E", e: "🐘", n: "Elephant" },
             { l: "F", e: "🐟", n: "Fish" },
-            { l: "G", e: "🍇", n: "Grape" }
+            { l: "G", e: "🍇", n: "Grape" },
+            { l: "H", e: "🏠", n: "House" },
+            { l: "I", e: "🍦", n: "Ice Cream" },
+            { l: "J", e: "✈️", n: "Jet" },
+            { l: "K", e: "🔑", n: "Key" },
+            { l: "L", e: "🦁", n: "Lion" },
+            { l: "M", e: "🐒", n: "Monkey" },
+            { l: "N", e: "👃", n: "Nose" },
             { l: "O", e: "🐙", n: "Octopus" },
             { l: "P", e: "🐷", n: "Pig" },
             { l: "Q", e: "👸", n: "Queen" },
@@ -43,7 +50,6 @@
         let lastIndex = -1;
 
         function playGame() {
-            // 隨機選一個跟上次不一樣的
             let index;
             do {
                 index = Math.floor(Math.random() * data.length);
@@ -52,17 +58,15 @@
 
             const item = data[index];
             
-            // 更新畫面
             document.getElementById('letter').innerText = item.l;
             document.getElementById('emoji').innerText = item.e;
             document.getElementById('instruction').innerText = "";
             document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
 
-            // 語音播報：先讀字母，再讀單字
             const msg = new SpeechSynthesisUtterance(`${item.l}... for... ${item.n}`);
             msg.lang = 'en-US';
-            msg.rate = 0.7; // 慢速清晰
-            window.speechSynthesis.cancel(); // 停止之前的聲音
+            msg.rate = 0.7;
+            window.speechSynthesis.cancel();
             window.speechSynthesis.speak(msg);
         }
     </script>
