@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC 冒險樂園</title>
+    <style>
+        body { margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; background: #FFDE59; font-family: 'Arial', sans-serif; overflow: hidden; cursor: pointer; transition: background 0.5s; }
+        #letter { font-size: 180px; font-weight: bold; color: white; text-shadow: 8px 8px 0px rgba(0,0,0,0.1); margin: 0; }
+        #emoji { font-size: 120px; margin-top: -20px; }
+        #instruction { position: absolute; bottom: 20px; color: rgba(255,255,255,0.8); font-size: 20px; }
+    </style>
+</head>
+<body onclick="playGame()">
+    <div id="letter">ABC</div>
+    <div id="emoji">✨</div>
+    <div id="instruction">點擊畫面開始冒險！</div>
+
+    <script>
+        const data = [
+            { l: "A", e: "🍎", n: "Apple" },
+            { l: "B", e: "🐻", n: "Bear" },
+            { l: "C", e: "🐱", n: "Cat" },
+            { l: "D", e: "🐶", n: "Dog" },
+            { l: "E", e: "🐘", n: "Elephant" },
+            { l: "F", e: "🐟", n: "Fish" },
+            { l: "G", e: "🍇", n: "Grape" }
+            { l: "O", e: "🐙", n: "Octopus" },
+            { l: "P", e: "🐷", n: "Pig" },
+            { l: "Q", e: "👸", n: "Queen" },
+            { l: "R", e: "🐰", n: "Rabbit" },
+            { l: "S", e: "☀️", n: "Sun" },
+            { l: "T", e: "🐯", n: "Tiger" },
+            { l: "U", e: "☂️", n: "Umbrella" },
+            { l: "V", e: "🎻", n: "Violin" },
+            { l: "W", e: "🐳", n: "Whale" },
+            { l: "X", e: "❌", n: "X-ray" },
+            { l: "Y", e: "🪀", n: "Yo-yo" },
+            { l: "Z", e: "🦓", n: "Zebra" }
+        ];
+
+        const colors = ['#FF5757', '#FFBD59', '#7ED957', '#5271FF', '#8C52FF', '#FF66C4', '#38B6FF'];
+        let lastIndex = -1;
+
+        function playGame() {
+            // 隨機選一個跟上次不一樣的
+            let index;
+            do {
+                index = Math.floor(Math.random() * data.length);
+            } while (index === lastIndex);
+            lastIndex = index;
+
+            const item = data[index];
+            
+            // 更新畫面
+            document.getElementById('letter').innerText = item.l;
+            document.getElementById('emoji').innerText = item.e;
+            document.getElementById('instruction').innerText = "";
+            document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // 語音播報：先讀字母，再讀單字
+            const msg = new SpeechSynthesisUtterance(`${item.l}... for... ${item.n}`);
+            msg.lang = 'en-US';
+            msg.rate = 0.7; // 慢速清晰
+            window.speechSynthesis.cancel(); // 停止之前的聲音
+            window.speechSynthesis.speak(msg);
+        }
+    </script>
+</body>
+</html>
